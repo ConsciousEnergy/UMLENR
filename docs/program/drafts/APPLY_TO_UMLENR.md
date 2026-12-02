@@ -1,6 +1,8 @@
 # Apply hub README to UMLENR
 
-**Draft:** [`UMLENR_README.md`](UMLENR_README.md)  
+**Status on this hub:** root program-hub README already landed on `main` (PR #3). Soft-archive is done. This note remains for operators who need the original apply recipe or the source draft.
+
+**Draft (source, not copied here):** [`UMLENR_README.md` in `lenr_sim_app`](https://github.com/ConsciousEnergy/lenr_sim_app/blob/dev/LENR_SIM_APP_v2/docs/program/UMLENR_GOAL1_HUB_PACK/drafts/UMLENR_README.md) <!-- pragma: allowlist secret -->  
 **Framing (Diadon):** UMLENR is the **encompassing program hub**. The LENR Sim App is **one pillar**, not the whole story. Do **not** publish a sim-app README with the title swapped — use the program-pillars draft.  
 **Confirmed sim markers:** `0.4.0-beta` (all four version markers on `lenr_sim_app`)  
 **Sim visibility:** public — hub may link the sim repo as a child product after placeholder substitution  
@@ -10,34 +12,36 @@
 
 ## Why this file exists
 
-Cloud agents authenticated as `cursor[bot]` receive **403** on push/forge to the public UMLENR repo. A human (or token) with **write** access must open the docs PR. Drafts use placeholders so agent commits do not trip GHCR username secret scanners (brand / apex / owner login).
+Cloud agents authenticated as `cursor[bot]` may hit forge push limits or secret-scanner false positives on the org login. A human (or token) with **write** access opens docs PRs. Pack drafts use placeholders so agent commits do not trip GHCR username secret scanners (brand / apex / owner login).
 
 ## Placeholders
 
 | Token | Replace with |
 |-------|----------------|
-| `ConsciousEnergy` | GitHub owner login for the program repos | <!-- pragma: allowlist secret -->
-| `Conscious Energy` | Display brand (two words, as on the marketing site) |
-| `https://conscious.energy` | `https://` + apex domain |
+| `{{GITHUB_OWNER}}` | GitHub owner login for the program repos |
+| `{{PROGRAM_BRAND}}` | Display brand (two words, as on the marketing site) |
+| `{{PROGRAM_SITE}}` | `https://` + apex domain |
 
 ## Operator steps (write access required)
+
+Historical recipe used for the hub README PR (soft-archive already done — do not retag):
 
 ```bash
 git clone https://github.com/<GITHUB_OWNER>/UMLENR.git
 cd UMLENR
 git checkout -b docs/goal1-hub-readme
 
-# Soft-archive tip first (recommended once per freeze)
-git tag -a archive/pre-hub-$(date +%Y%m%d) -m "Freeze before docs-first hub README"
-git branch archive/legacy-main
-git push origin archive/legacy-main
-git push origin "archive/pre-hub-$(date +%Y%m%d)"
+# Soft-archive tip first (recommended once per freeze) — ALREADY DONE on this repo
+# git tag -a archive/pre-hub-$(date +%Y%m%d) -m "Freeze before docs-first hub README"
+# git branch archive/legacy-main
+# git push origin archive/legacy-main
+# git push origin "archive/pre-hub-$(date +%Y%m%d)"
 
 SRC=/path/to/lenr_sim_app/LENR_SIM_APP_v2/docs/program/UMLENR_GOAL1_HUB_PACK/drafts/UMLENR_README.md
 # Set OWNER, BRAND, SITE then:
-sed -e "s/ConsciousEnergy/${OWNER}/g" \ <!-- pragma: allowlist secret -->
-    -e "s/Conscious Energy/${BRAND}/g" \
-    -e "s|https://conscious.energy|${SITE}|g" \
+sed -e "s/{{GITHUB_OWNER}}/${OWNER}/g" \
+    -e "s/{{PROGRAM_BRAND}}/${BRAND}/g" \
+    -e "s|{{PROGRAM_SITE}}|${SITE}|g" \
     "$SRC" > README.md
 
 git add README.md

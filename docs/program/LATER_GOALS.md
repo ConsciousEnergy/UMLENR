@@ -21,4 +21,4 @@ Swarm/share cutover, Goal 1 hub docs baseline, or sim release trains.
 
 - [`SCOPE_AND_MATURITY.md`](SCOPE_AND_MATURITY.md)
 - [`ENGINEERING_PRACTICES.md`](ENGINEERING_PRACTICES.md)
-- Sim ops TUI today: `../../v0.3.8-beta/D4S_DFORCE_OPERATOR.md`
+- Sim ops TUI today: [`D4S_DFORCE_OPERATOR.md`](https://github.com/ConsciousEnergy/lenr_sim_app/blob/dev/LENR_SIM_APP_v2/docs/v0.3.8-beta/D4S_DFORCE_OPERATOR.md) in `lenr_sim_app` <!-- pragma: allowlist secret -->

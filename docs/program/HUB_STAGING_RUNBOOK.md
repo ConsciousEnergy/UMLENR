@@ -38,7 +38,7 @@ mkdir -p docs/program
 cp -R /path/to/lenr_sim_app/LENR_SIM_APP_v2/docs/program/UMLENR_GOAL1_HUB_PACK/* docs/program/
 
 # Root README = program hub draft (not a renamed sim README)
-# Use drafts/UMLENR_README.md after substituting ConsciousEnergy, Conscious Energy, https://conscious.energy <!-- pragma: allowlist secret -->
+# Root README already landed; if re-deriving from source draft, substitute {{GITHUB_OWNER}}, {{PROGRAM_BRAND}}, {{PROGRAM_SITE}}
 # Or use the operator-ready artifact if provided out-of-band
 
 git add docs/program README.md

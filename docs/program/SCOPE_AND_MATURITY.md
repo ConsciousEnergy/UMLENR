@@ -52,6 +52,6 @@ flowchart LR
 
 ## Related
 
-- [`drafts/UMLENR_README.md`](drafts/UMLENR_README.md) — program-hub README draft
+- [`../../README.md`](../../README.md) — program-hub README (draft omitted from this pack copy)
 - [`LATER_GOALS.md`](LATER_GOALS.md) — Purple / ARA↔Sim / DAQ ladder
 - [`TRUST_PLANES.md`](TRUST_PLANES.md) — security model
