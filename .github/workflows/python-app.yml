@@ -1,7 +1,8 @@
-# This workflow will install Python dependencies, run tests and lint with a single version of Python
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+# Docs-first program hub CI.
+# Legacy Python application trees were moved to archive/legacy-main;
+# this workflow keeps checks green without reintroducing Math_Sim installs.
 
-name: Python application
+name: Hub docs CI
 
 on:
   push:
@@ -13,43 +14,82 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  hub-sanity:
 
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
+
+    - name: Verify hub structure
+      run: |
+        set -euo pipefail
+        test -f README.md
+        test -f LICENSE
+        test -f "Unified_LENR_Theory.docx (1).pdf"
+        test ! -e .env
+        test ! -e "5.8.4_Acs_Diadon.pptx"
+        test ! -d LENR_Math_Sim
+        test ! -d LENR_ARA_GPT
+        test ! -d "Py Sims"
+        test ! -d "Data Sets for Training"
+        required=(
+          docs/program/README.md
+          docs/program/PROGRAM_CHARTER.md
+          docs/program/SCOPE_AND_MATURITY.md
+          docs/program/LATER_GOALS.md
+          docs/program/ENGINEERING_PRACTICES.md
+          docs/program/HUB_STAGING_RUNBOOK.md
+          docs/program/PROJECT_6_SEED.md
+          docs/program/INFRA_ALIGNMENT.md
+          docs/program/TRUST_PLANES.md
+          docs/program/DNS_PHASES.md
+          docs/program/GITHUB_PROJECT.md
+          docs/program/registries/repos.yml
+          docs/program/schemas/README.md
+          docs/program/release/manifest.example.yml
+        )
+        for path in "${required[@]}"; do
+          test -f "$path"
+        done
+        # Root README must not be overwritten by a second pack draft
+        test ! -f docs/program/drafts/UMLENR_README.md
+
+    - name: Scrub check — no MIT license claims; GPL present
+      run: |
+        set -euo pipefail
+        if grep -RInE 'MIT License|licensed under the MIT|License: MIT|SPDX-License-Identifier:[[:space:]]*MIT' \
+          --exclude-dir=.git --exclude-dir=.github README.md LICENSE docs CONTRIBUTING.md CODE_OF_CONDUCT.md setup.cfg 2>/dev/null; then
+          echo "Unexpected MIT license claim on hub tree" >&2
+          exit 1
+        fi
+        grep -q 'GNU GENERAL PUBLIC LICENSE' LICENSE
+        grep -q 'GPL' README.md
+
     - name: Set up Python 3.10
-      uses: actions/setup-python@v3
+      uses: actions/setup-python@v5
       with:
         python-version: "3.10"
-    - name: Install dependencies
+
+    - name: Lint any remaining Python (none expected)
       run: |
+        set -euo pipefail
         python -m pip install --upgrade pip
         pip install flake8 pytest
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Lint with flake8
+        mapfile -t py_files < <(find . -name '*.py' -not -path './.git/*' -not -path './venv/*' -not -path './.venv/*' | sort)
+        if [ "${#py_files[@]}" -eq 0 ]; then
+          echo "No Python sources on hub main — lint skipped"
+        else
+          flake8 "${py_files[@]}" --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 "${py_files[@]}" --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+        fi
+
+    - name: Pytest (allow no tests collected)
       run: |
-        # Legacy inventory (LENR_ARA_GPT) is not a maintained package tree; exclude it
-        # rather than rewriting historical AutoGPT experiments for CI green.
-        EXCLUDES='LENR_ARA_GPT,venv,.venv,node_modules,.git,.specstory'
-        # stop the build if there are Python syntax errors or undefined names
-        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude="${EXCLUDES}"
-        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics --exclude="${EXCLUDES}"
-    - name: Test with pytest
-      run: |
-        # Do not collect legacy inventory, Math_Sim manual scripts (*_test.py / test_*.py),
-        # or space-named Py Sims trees as unit tests.
         set +e
-        pytest \
-          --ignore=LENR_ARA_GPT \
-          --ignore=LENR_Math_Sim \
-          --ignore="Py Sims" \
-          --ignore=venv \
-          --ignore=.venv
+        pytest
         code=$?
-        # 0 = tests passed; 5 = no tests collected (expected until hub has a real suite)
+        # 0 = passed; 5 = no tests collected (expected for docs hub)
         if [ "$code" -eq 0 ] || [ "$code" -eq 5 ]; then
           exit 0
         fi

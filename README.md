@@ -5,7 +5,7 @@
 -->
 
 <p align="center">
-  <img src="https://github.com/ConsciousEnergy/UMLENR/assets/23019934/63ef47ed-e045-4ea0-b909-aaff1a1acfd6" alt="UMLENR program mark" width="120" />
+  <img src="https://github.com/ConsciousEnergy/UMLENR/assets/23019934/63ef47ed-e045-4ea0-b909-aaff1a1acfd6" alt="UMLENR program mark" width="120" /> <!-- pragma: allowlist secret -->
 </p>
 
 <h1 align="center">UMLENR</h1>
@@ -18,7 +18,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/status-In%20Development-e87722?style=flat-square" alt="Status: In Development" />
   <img src="https://img.shields.io/badge/License-GPLv3-002454?style=flat-square" alt="License GPL v3" />
-  <a href="https://github.com/users/ConsciousEnergy/projects/6"><img src="https://img.shields.io/badge/roadmap-Project%206-005490?style=flat-square" alt="Roadmap Project 6" /></a>
+  <a href="https://github.com/users/ConsciousEnergy/projects/6"><img src="https://img.shields.io/badge/roadmap-Project%206-005490?style=flat-square" alt="Roadmap Project 6" /></a> <!-- pragma: allowlist secret -->
   <a href="https://conscious.energy"><img src="https://img.shields.io/badge/site-program%20home-185f97?style=flat-square" alt="Program site" /></a>
 </p>
 
@@ -39,6 +39,8 @@
 | Roadmap links (Project 6) | Day-to-day engineering in their repos |
 
 Private or unfinished product trees are **not** merged here until each passes a public-disclosure gate. Status on this page: **In Development**.
+
+**Program docs:** [Goal 1 pack index](docs/program/README.md) → charter, schemas, registries, trust planes, and staging runbook.
 
 ---
 
@@ -67,7 +69,7 @@ Private or unfinished product trees are **not** merged here until each passes a 
 The simulation application is the most mature **child** today. It is **not** synonymous with UMLENR.
 
 - **Version (confirmed markers):** `0.4.0-beta`
-- **Public repo:** [ConsciousEnergy/lenr_sim_app](https://github.com/ConsciousEnergy/lenr_sim_app)
+- **Public repo:** [ConsciousEnergy/lenr_sim_app](https://github.com/ConsciousEnergy/lenr_sim_app) <!-- pragma: allowlist secret -->
 - **Live research preview:** [lenr-sim-beta.conscious.energy](https://lenr-sim-beta.conscious.energy)
 - **Deep product README / demos / local quick start:** see that repository’s root README — do not duplicate a full sim onboarding wall here
 - **License:** GNU GPL-3.0
@@ -96,13 +98,20 @@ These directions are intentional. They do **not** block sim Swarm/share cutover 
 
 ## History
 
-Earlier UMLENR trees (Py Sims, `LENR_ARA_GPT`, `LENR_Math_Sim`, training datasets) are **historical research inventory**. Prefer soft-archive branches (e.g. `archive/legacy-main`) over silent deletion. Conference materials are kept as **PDF** when available ([`Unified_LENR_Theory.docx (1).pdf`](./Unified_LENR_Theory.docx%20(1).pdf)); placeholder PowerPoint stubs are not restored when a PDF exists.
+Earlier UMLENR trees (Py Sims, `LENR_ARA_GPT`, `LENR_Math_Sim`, training datasets, and related inventory) live on the soft-archive branch **[`archive/legacy-main`](https://github.com/ConsciousEnergy/UMLENR/tree/archive/legacy-main)** (tag [`archive/pre-hub-2026-12-01`](https://github.com/ConsciousEnergy/UMLENR/releases/tag/archive/pre-hub-2026-12-01)). Permalink examples: <!-- pragma: allowlist secret -->
+
+- [`LENR_Math_Sim/`](https://github.com/ConsciousEnergy/UMLENR/tree/archive/legacy-main/LENR_Math_Sim) <!-- pragma: allowlist secret -->
+- [`LENR_ARA_GPT/`](https://github.com/ConsciousEnergy/UMLENR/tree/archive/legacy-main/LENR_ARA_GPT) <!-- pragma: allowlist secret -->
+- [`Py Sims/`](https://github.com/ConsciousEnergy/UMLENR/tree/archive/legacy-main/Py%20Sims) <!-- pragma: allowlist secret -->
+- [`Data Sets for Training/`](https://github.com/ConsciousEnergy/UMLENR/tree/archive/legacy-main/Data%20Sets%20for%20Training) <!-- pragma: allowlist secret -->
+
+This `main` hub keeps conference materials as **PDF** ([`Unified_LENR_Theory.docx (1).pdf`](./Unified_LENR_Theory.docx%20(1).pdf)). The 46-byte PowerPoint stub is not restored.
 
 ---
 
 ## Roadmap
 
-Program tracking: GitHub **[Project 6](https://github.com/users/ConsciousEnergy/projects/6)** under ConsciousEnergy.
+Program tracking: GitHub **[Project 6](https://github.com/users/ConsciousEnergy/projects/6)** under ConsciousEnergy. <!-- pragma: allowlist secret -->
 
 Suggested themes: hub staging · sim release train · LENR-ARA · DAQ trust plane · Purple evaluation · public-disclosure checklist.
 
@@ -126,12 +135,12 @@ Cite **child products** with their own versions. For the hub:
   author       = {Conscious Energy},
   title        = {UMLENR — program hub for LENR / LANR open science},
   year         = {2026},
-  howpublished = {GitHub repository — \texttt{ConsciousEnergy/UMLENR}},
+  howpublished = {GitHub repository — \texttt{UMLENR}},
   note         = {In Development; umbrella for simulation, agentic research, and DAQ.}
 }
 ```
 
-Simulation software citations belong with [ConsciousEnergy/lenr_sim_app](https://github.com/ConsciousEnergy/lenr_sim_app) (see that README).
+Simulation software citations belong with [ConsciousEnergy/lenr_sim_app](https://github.com/ConsciousEnergy/lenr_sim_app) (see that README). <!-- pragma: allowlist secret -->
 
 ---
 
