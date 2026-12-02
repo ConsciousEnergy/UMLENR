@@ -35,9 +35,10 @@ git checkout -b docs/goal1-program-hub
 
 mkdir -p docs/program
 # Copy from lenr_sim_app Goal 1 pack (after placeholder substitution — see drafts/APPLY_TO_UMLENR.md)
+# Omit drafts/UMLENR_README.md — root hub README already landed; CI forbids republishing that draft
 cp -R /path/to/lenr_sim_app/LENR_SIM_APP_v2/docs/program/UMLENR_GOAL1_HUB_PACK/* docs/program/
+rm -f docs/program/drafts/UMLENR_README.md
 
-# Root README = program hub draft (not a renamed sim README)
 # Root README already landed; if re-deriving from source draft, substitute {{GITHUB_OWNER}}, {{PROGRAM_BRAND}}, {{PROGRAM_SITE}}
 # Or use the operator-ready artifact if provided out-of-band
 

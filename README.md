@@ -133,7 +133,7 @@ Cite **child products** with their own versions. For the hub:
   author       = {Conscious Energy},
   title        = {UMLENR — program hub for LENR / LANR open science},
   year         = {2026},
-  howpublished = {GitHub repository — \texttt{ConsciousEnergy/UMLENR}}, <!-- pragma: allowlist secret -->
+  howpublished = {GitHub repository — \texttt{UMLENR}},
   note         = {In Development; umbrella for simulation, agentic research, and DAQ.}
 }
 ```
