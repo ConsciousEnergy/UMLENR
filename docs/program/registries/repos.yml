@@ -1,0 +1,63 @@
+# Conscious Energy — child repository registry (Goal 1)
+# Consumed by humans and future release tooling. Keep YAML additive.
+
+version: 1
+updated: "2026-11-22"
+owner_org: ConsciousEnergy  # pragma: allowlist secret
+
+repos:
+  - id: umlenr-hub
+    github: ConsciousEnergy/UMLENR  # pragma: allowlist secret
+    role: program_hub
+    visibility: public
+    trust_plane: docs
+    status: in_development
+    notes: "Encompassing program hub; docs, schemas, registries, release manifests"
+
+  - id: lenr-sim
+    github: ConsciousEnergy/lenr_sim_app  # pragma: allowlist secret
+    role: public_simulation
+    visibility: public
+    trust_plane: runtime
+    infra_reference: true
+    status: public_research_preview
+    app_version: "0.4.0-beta"
+    live_compose_url: "https://lenr-sim-beta.conscious.energy"
+    notes: "One program pillar; reference Swarm/Ansible/Traefik/Terraform/Cloudflare stack"
+
+  - id: lenr-ara
+    github: null  # early/private LENR_ARA; org path in operator registry only
+    role: private_daq
+    visibility: private
+    trust_plane: daq
+    status: coming_soon
+    notes: "Coming soon; agentic + DAQ; never co-tenant with lenr-ci or public Sim DB; schemas only via hub"
+
+  - id: project-proteus
+    github: null  # refresh after hub baseline
+    role: research_refresh
+    visibility: mixed
+    trust_plane: docs
+    notes: "Align release manifests with hub after Goal 1 lands"
+
+  - id: conscious-energy-site
+    github: null  # Astro front end TBD
+    role: marketing_site
+    visibility: public
+    trust_plane: pages
+    notes: "WP.com CMS → Astro on Cloudflare Pages; apex phase-1 stays WP.com"
+
+hosts:
+  - id: compose-share
+    provider: hostinger
+    vm_id: "1280333"
+    ipv4: "185.211.4.66"
+    role: public_runtime
+    swarm: "future_single_node_manager_at_0_3_9"
+
+  - id: lenr-ci
+    provider: hostinger
+    vm_id: "2012566"
+    ipv4: "45.93.100.251"
+    role: untrusted_ci
+    swarm: forbidden

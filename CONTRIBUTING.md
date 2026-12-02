@@ -1,49 +1,31 @@
-# Contributing to Utilizing Machine Learning for LENR
+# Contributing to UMLENR (program hub)
 
-First off, thank you for considering contributing to this project! Your insights and expertise can help advance our understanding of Low Energy Nuclear Reactions (LENR) through machine learning.
-
-## Table of Contents
-
-1. [Code of Conduct](#code-of-conduct)
-2. [Getting Started](#getting-started)
-3. [How to Contribute](#how-to-contribute)
-4. [Pull Request Process](#pull-request-process)
-5. [Code Style](#code-style)
-6. [Additional Resources](#additional-resources)
+Thank you for helping improve the Conscious Energy LENR **program hub**. This repository is docs-first: shared charter, schemas, registries, and release manifests. Child products (simulation application, LENR-ARA, DAQ) keep their own repos and contribution paths.
 
 ## Code of Conduct
 
-By participating in this project, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
+By participating, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Getting Started
+## Getting started
 
-- Fork the repository on GitHub.
-- Clone your fork locally: `git clone https://github.com/your-username/ML_for_LENR.git`
-- Set up the development environment and install dependencies: `pip install -r requirements.txt`
+- Fork and clone this repository.
+- Prefer editing under `docs/program/` for program docs, registries, and schemas.
+- There is **no** application `requirements.txt` on hub `main`. Legacy Python trees live on [`archive/legacy-main`](https://github.com/ConsciousEnergy/UMLENR/tree/archive/legacy-main). <!-- pragma: allowlist secret -->
 
-## How to Contribute
+## How to contribute
 
-1. **Find an Issue**: Look for open issues that interest you. If you have a new idea or want to improve an existing feature, create a new issue to discuss it.
-2. **Claim an Issue**: Comment on the issue to let others know you're working on it.
-3. **Branch**: Create a new branch off `main` for your feature or bug fix.
-4. **Commit**: Make your changes and commit them with a meaningful commit message.
-5. **Test**: Make sure your changes pass all the tests.
-6. **Push**: Push your changes to your fork on GitHub.
-7. **Pull Request**: Create a new pull request and link it to the issue you're working on.
+1. Open or claim an issue (Project 6 themes welcome).
+2. Branch from `main`.
+3. Keep changes scoped: hub docs/schema PRs here; sim product work belongs in `lenr_sim_app`.
+4. Do **not** merge private Sim or ARA application source into this hub.
+5. Open a pull request with a clear summary.
 
-## Pull Request Process
+## Pull request process
 
-1. Ensure your PR adheres to the code style guidelines.
-2. Update the README.md or documentation if necessary.
-3. Your PR will be reviewed by maintainers. Address any comments and push your changes.
-4. Once approved, your PR will be merged.
+1. Update hub docs when you change registries, schemas, or program framing.
+2. CI is a hub sanity check (structure, GPL-only license scrub, no committed `.env`).
+3. Maintainers review and merge when ready.
 
-## Code Style
+## License
 
-Please adhere to the [PEP 8](https://www.python.org/dev/peps/pep-0008/) style guide for Python code.
-
-## Additional Resources
-
-- [Git and GitHub Tutorial](https://guides.github.com/)
-- [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
-
+Contributions are under [GNU GPL-3.0](LICENSE). Do not introduce MIT (or other) license claims for program surfaces.
