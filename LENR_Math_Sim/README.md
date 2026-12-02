@@ -38,6 +38,7 @@ This project implements advanced quantum mechanical simulations, including:
 ### Prerequisites
 - Python 3.11+
 - Node.js 18+
+- macOS 14+ on Apple Silicon (PyTorch `2.13.0` ships `macosx_14_0_arm64` wheels only)
 - PostgreSQL 14+ (optional, for result storage)
 - Redis (optional, for caching)
 

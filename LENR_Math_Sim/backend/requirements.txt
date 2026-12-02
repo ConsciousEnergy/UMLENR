@@ -7,7 +7,7 @@ python-dotenv==1.2.2  # CVE-2026-28684 symlink overwrite in set_key
 # Scientific Computing
 numpy==1.26.3
 scipy==1.12.0
-sympy>=1.13.3  # Required by torch 2.10.0
+sympy>=1.13.3  # Required by torch 2.13.0
 pandas==2.1.4
 numba==0.59.0  # For JIT compilation of numerical code
 
@@ -18,7 +18,7 @@ matplotlib==3.8.2
 
 # Machine Learning
 scikit-learn==1.5.2  # Updated for security (CVE fixes)
-torch==2.10.0  # CVE-2026-24747 (+ prior torch.load/DoS advisories); floor was ~>2.9.1
+torch==2.13.0  # Dependabot floor ~>2.13.0; Apple Silicon needs macOS 14+ (macosx_14_0_arm64 wheels only)
 tensorflow==2.15.0  # Alternative ML framework
 bayesian-optimization==1.4.3
 
@@ -45,7 +45,7 @@ mypy==1.8.0
 ipython==8.19.0
 
 # API Documentation
-python-multipart==0.0.27  # CVE-2026-42561 unbounded multipart headers (+ prior advisories); floor was ~>0.0.26
+python-multipart==0.0.34  # Dependabot floor ~>0.0.30 (prior: CVE-2026-42561 unbounded multipart headers)
 
 # Monitoring & Logging
 prometheus-client==0.19.0
