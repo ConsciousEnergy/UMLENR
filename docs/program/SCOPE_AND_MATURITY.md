@@ -14,11 +14,11 @@ Status language for the public hub:
 
 | Surface | Visibility (forge) | Maturity | Hub treatment |
 |---------|-------------------|----------|---------------|
-| `UMLENR` | Public | Legacy research dump on `main` (Py Sims, `LENR_ARA_GPT`, `LENR_Math_Sim`, datasets). Soft-archive, then docs-first hub. | Program narrative, schemas, registries |
+| `UMLENR` | Public | **Docs-first program hub** on `main` (**In Development**). Historical trees (Py Sims, `LENR_ARA_GPT`, `LENR_Math_Sim`, datasets) live on soft-archive branch `archive/legacy-main` (tag `archive/pre-hub-2026-12-01`). | Program narrative, schemas, registries |
 | `lenr_sim_app` | Public | Most developed child — markers **0.4.0-beta**; live research preview at `lenr-sim-beta` on the program domain | One pillar; link product README for deep onboarding |
 | `LENR_ARA` (expected private product) | Private / path TBD (404 to many tokens) | In Development | **Coming soon** — agentic lab assistant |
 | LENR-ARA DAQ software | Private | Planned | **Coming soon** — separate trust plane |
-| Public ARA lineage (context) | Public | Historical (`ARA`, `gpt-ARA`, archived `LENR-Project`, UMLENR `LENR_ARA_GPT/`) | History only — not the private product |
+| Public ARA lineage (context) | Public | Historical (`ARA`, `gpt-ARA`, archived `LENR-Project`, UMLENR `LENR_ARA_GPT/` on `archive/legacy-main`) | History only — not the private product |
 
 ```mermaid
 flowchart LR

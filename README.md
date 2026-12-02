@@ -40,6 +40,8 @@
 
 Private or unfinished product trees are **not** merged here until each passes a public-disclosure gate. Status on this page: **In Development**.
 
+**Program docs:** [Goal 1 pack index](docs/program/README.md) → charter, schemas, registries, trust planes, and staging runbook.
+
 ---
 
 ## Program pillars
