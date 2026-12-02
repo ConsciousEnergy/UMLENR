@@ -5,6 +5,7 @@
 - Python 3.12 or later
 - Node.js 14+ and npm
 - Git
+- macOS 14+ on Apple Silicon (required for `torch==2.13.0`; PyPI wheels are tagged `macosx_14_0_arm64` only)
 
 ## Quick Setup
 
