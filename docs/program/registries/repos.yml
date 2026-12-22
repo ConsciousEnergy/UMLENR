@@ -2,7 +2,7 @@
 # Consumed by humans and future release tooling. Keep YAML additive.
 
 version: 1
-updated: "2026-11-22"
+updated: "2026-12-22"
 owner_org: ConsciousEnergy  # pragma: allowlist secret
 
 repos:
@@ -21,9 +21,13 @@ repos:
     trust_plane: runtime
     infra_reference: true
     status: public_research_preview
-    app_version: "0.4.0-beta"
-    live_compose_url: "https://lenr-sim-beta.conscious.energy"
-    notes: "One program pillar; reference Swarm/Ansible/Traefik/Terraform/Cloudflare stack"
+    app_version: "0.4.4-beta"
+    tip_dev_markers: "0.4.4-beta"
+    live_share_url: "https://lenr-sim-beta.conscious.energy"
+    live_compose_url: "https://lenr-sim-beta.conscious.energy"  # legacy key; same live URL
+    live_pages_url: "https://app.conscious.energy"
+    live_api_url: "https://api.conscious.energy"
+    notes: "One program pillar; live Swarm share 0.4.4-beta; reference Swarm/Ansible/Traefik/Terraform/Cloudflare stack"
 
   - id: lenr-ara
     github: null  # early/private LENR_ARA; org path in operator registry only
@@ -31,7 +35,7 @@ repos:
     visibility: private
     trust_plane: daq
     status: coming_soon
-    notes: "Coming soon; agentic + DAQ; never co-tenant with lenr-ci or public Sim DB; schemas only via hub"
+    notes: "Coming soon; private lab assistant + DAQ/vision/claim gates; later Sim coupling; never co-tenant with lenr-ci or public Sim DB; schemas only via hub"
 
   - id: project-proteus
     github: null  # refresh after hub baseline
@@ -48,12 +52,12 @@ repos:
     notes: "WP.com CMS → Astro on Cloudflare Pages; apex phase-1 stays WP.com"
 
 hosts:
-  - id: compose-share
+  - id: compose-share  # stable id; Compose stack retired — live Swarm share
     provider: hostinger
     vm_id: "1280333"
     ipv4: "185.211.4.66"
     role: public_runtime
-    swarm: "future_single_node_manager_at_0_3_9"
+    swarm: "live_share_manager"
 
   - id: lenr-ci
     provider: hostinger
@@ -61,3 +65,10 @@ hosts:
     ipv4: "45.93.100.251"
     role: untrusted_ci
     swarm: forbidden
+
+  - id: kvm1-worker
+    provider: hostinger
+    vm_id: "2071323"
+    ipv4: "31.220.55.113"
+    role: swarm_worker_observability
+    swarm: "prod_worker"

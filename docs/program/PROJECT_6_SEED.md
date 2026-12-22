@@ -8,9 +8,9 @@ Suggested columns: `Backlog` → `Ready` → `In progress` → `Blocked` → `Do
 
 Paste-ready issue titles:
 
-1. Land `docs/program/` pack on UMLENR `main`
-2. Replace root README with program-hub map (not a renamed sim README)
-3. Link hub README → program index (charter in ≤2 clicks)
+1. Land `docs/program/` pack on UMLENR `main` — **done** (PR #11)
+2. Replace root README with program-hub map (not a renamed sim README) — **done**
+3. Link hub README → program index (charter in ≤2 clicks) — **done**
 4. Register child repos in `registries/repos.yml`
 5. Publish schema ownership rules
 6. Adopt release manifest stub (no fake “live” claims)
@@ -20,7 +20,7 @@ Paste-ready issue titles:
 
 ## Parallel / later (not Goal 1 blockers)
 
-10. Soft-archive legacy UMLENR (`archive/legacy-main` + pre-hub tag)
+10. Soft-archive legacy UMLENR (`archive/legacy-main` + pre-hub tag) — **done**
 11. ICCF / talks: keep PDF; drop pptx stub
 12. LENR-ARA product path confirm + Coming soon copy
 13. DAQ trust plane + `lenr-ara-daq-sample-v1` schema
