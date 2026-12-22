@@ -1,15 +1,16 @@
 # GitHub Project tracking — Goal 1
 
-Create (or reuse) an org Project named **Conscious Energy program**.
-Track Goal 1 as an epic with these issues (suggested titles):
+Reuse GitHub **Project 6** (user board `/users/ConsciousEnergy/projects/6`) as the single roadmap SOT — do not create a parallel org project. <!-- pragma: allowlist secret -->
 
 ## Epic: Goal 1 — docs-first hub baseline
 
+Landed on UMLENR `main` (PR #11). Remaining board work is upkeep, not a second hub rewrite.
+
 | # | Issue | Done when |
 |---|-------|-----------|
-| 1 | Land `docs/program/` pack on UMLENR `main` | PR merged |
-| 2 | Link hub README → program index | Contributors find charter in ≤2 clicks |
-| 3 | Register child repos in `registries/repos.yml` | Matches org reality |
+| 1 | Land `docs/program/` pack on UMLENR `main` | **Done** — PR #11 |
+| 2 | Link hub README → program index | **Done** — root README → `docs/program/README.md` |
+| 3 | Register child repos in `registries/repos.yml` | Matches org reality (refresh when child versions move) |
 | 4 | Publish schema ownership rules | `schemas/README.md` merged |
 | 5 | Adopt release manifest stub | Example reviewed; no fake “live” claims |
 | 6 | Point Project board at LENR-Sim unlock checklist | Operators know next infra gate |
@@ -20,7 +21,7 @@ Track Goal 1 as an epic with these issues (suggested titles):
 
 | Track | Home | Note |
 |-------|------|------|
-| LENR-Sim public research preview | `lenr_sim_app` | Child pillar; markers 0.4.0-beta |
+| LENR-Sim public research preview | `lenr_sim_app` | Child pillar; live **0.4.4-beta** |
 | Staging Swarm credentials | Operator laptop | Untracked tfvars / inventory |
 | LENR-ARA (Coming soon) | Private | Path TBD; separate trust plane |
 | LENR-ARA DAQ + `lenr-ara-daq-sample-v1` | Private | Later; see `LATER_GOALS.md` |

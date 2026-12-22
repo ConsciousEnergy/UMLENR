@@ -4,7 +4,7 @@
 
 **Draft (source, not copied here):** [`UMLENR_README.md` in `lenr_sim_app`](https://github.com/ConsciousEnergy/lenr_sim_app/blob/dev/LENR_SIM_APP_v2/docs/program/UMLENR_GOAL1_HUB_PACK/drafts/UMLENR_README.md) <!-- pragma: allowlist secret -->  
 **Framing (Diadon):** UMLENR is the **encompassing program hub**. The LENR Sim App is **one pillar**, not the whole story. Do **not** publish a sim-app README with the title swapped — use the program-pillars draft.  
-**Confirmed sim markers:** `0.4.0-beta` (all four version markers on `lenr_sim_app`)  
+**Current child sim truth:** live Swarm `0.4.4-beta` (`/api/version`); tip-`main` / tip-`dev` markers `0.4.4-beta`.
 **Sim visibility:** public — hub may link the sim repo as a child product after placeholder substitution  
 **LENR_ARA / DAQ:** still not public — **Coming soon** (no private clone URL)  
 **License:** GPL-3.0 · **ICCF pptx:** do not restore (PDF is enough)  
@@ -45,7 +45,7 @@ sed -e "s/{{GITHUB_OWNER}}/${OWNER}/g" \
     "$SRC" > README.md
 
 git add README.md
-git commit -m "docs(readme): stage In Development program hub (sim v0.4.0-beta)"
+git commit -m "docs(readme): stage In Development program hub"
 git push -u origin docs/goal1-hub-readme
 # Open PR against main
 ```
