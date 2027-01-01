@@ -20,7 +20,7 @@ narrative, schemas, registries, and release manifests.
 - Closing scientific `EQ-OPEN-*` items (remain OPEN in LENR-Sim ledgers)
 - Live Swarm cutover or Cloudflare apex cutover
 - Merging private LENR-ARA DAQ into public UMLENR
-- Rewriting LENR-Sim Compose share topology
+- Rewriting LENR-Sim Swarm share topology
 - Purchasing VPS or applying Terraform from the hub repo
 
 ## Child surfaces
@@ -28,8 +28,8 @@ narrative, schemas, registries, and release manifests.
 | Surface | Repo / home | Public? | Notes |
 |---------|-------------|---------|-------|
 | Program hub | `ConsciousEnergy/UMLENR` | Yes | Docs, schemas, registries | <!-- pragma: allowlist secret -->
-| LENR-Sim app | `ConsciousEnergy/lenr_sim_app` | Yes | Public beta Compose → Swarm | <!-- pragma: allowlist secret -->
-| LENR-ARA DAQ | Private early `LENR_ARA` (hub registry `lenr-ara`) | No | Separate host/secrets; DAQ trust plane |
+| LENR-Sim app | `ConsciousEnergy/lenr_sim_app` | Yes | Public Swarm research preview **0.4.4-beta** | <!-- pragma: allowlist secret -->
+| LENR-ARA + DAQ | Private product (hub registry `lenr-ara`) | No | Coming soon; separate host/secrets; DAQ trust plane |
 | Project Proteus | TBD under org | Mixed | Refresh after hub baseline |
 | Marketing site | WordPress.com → Astro/Pages | Yes | Apex phase-1 stays WP.com |
 

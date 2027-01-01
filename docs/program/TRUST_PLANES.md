@@ -17,7 +17,7 @@ flowchart TB
   end
 
   subgraph runtime [Public_runtime]
-    Share[Compose_or_Swarm_share]
+    Share[Swarm_share]
     Pages[Cloudflare_Pages]
   end
 
@@ -38,8 +38,8 @@ flowchart TB
    no Swarm manager role, no production DB volumes, no DAQ credentials.
 2. **Deploy plane**: GitHub-hosted workflows (or a future dedicated
    `lenr-deploy` pool) hold ship secrets. Prefer short-lived SSH keys.
-3. **Runtime plane**: Compose today; Swarm+Traefik at cutover. Public API +
-   Postgres. Rollback Compose tag retained.
+3. **Runtime plane**: public Swarm + Traefik share (Compose retired). Public API +
+   Postgres. Compose rollback images/tags retained for one release window.
 4. **DAQ plane** (LENR-ARA): private network / separate VPS. Consumes hub
    **schemas** only — never co-tenant with CI or public Sim DB.
 5. **Secrets channels**: GitHub Actions secrets, operator password managers,

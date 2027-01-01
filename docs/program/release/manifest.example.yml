@@ -4,17 +4,17 @@
 schema: umlenr-release-manifest-v1
 program: conscious-energy
 manifest_version: "0.1.0-draft"
-created: "2026-10-04"
+created: "2026-12-22"
 
 components:
   - id: lenr-sim
     github: ConsciousEnergy/lenr_sim_app  # pragma: allowlist secret
-    app_version: "0.3.7-beta"
+    app_version: "0.4.4-beta"
     git_sha: "REPLACE_WITH_MAIN_TIP"
     surfaces:
-      compose_share: "https://lenr-sim-beta.conscious.energy"
-      swarm_api: null          # set after CONFIRM_SWARM_0_3_9
-      pages_app: null          # set when Pages hostname live
+      swarm_share: "https://lenr-sim-beta.conscious.energy"
+      swarm_api: "https://api.conscious.energy"
+      pages_app: "https://app.conscious.energy"
     honesty:
       eq_open_closed: false    # must remain false until science PRs say otherwise
 
@@ -28,11 +28,10 @@ components:
     status: not_in_public_train
 
 gates:
-  confirm_swarm_0_3_8_required_for_staging: true
-  confirm_swarm_0_3_9_required_for_public_swarm: true
+  confirm_swarm_0_3_8_required_for_staging: false   # historical
+  confirm_swarm_0_3_9_required_for_public_swarm: false  # cutover done; new windows need a new confirm
   ci_holds_vps_secrets: false
 
 notes: >
   Example only. Program releases should list exact SHAs and which DNS hosts
-  flipped. Do not claim Swarm/Pages live until confirm-gated cutover evidence
-  exists in lenr_sim_app ops docs.
+  flipped. Live sim share is Swarm 0.4.4-beta per /api/version. Do not invent SHAs here.

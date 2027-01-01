@@ -15,8 +15,8 @@ Status language for the public hub:
 | Surface | Visibility (forge) | Maturity | Hub treatment |
 |---------|-------------------|----------|---------------|
 | `UMLENR` | Public | **Docs-first program hub** on `main` (**In Development**). Historical trees (Py Sims, `LENR_ARA_GPT`, `LENR_Math_Sim`, datasets) live on soft-archive branch `archive/legacy-main` (tag `archive/pre-hub-2026-12-01`). | Program narrative, schemas, registries |
-| `lenr_sim_app` | Public | Most developed child — markers **0.4.0-beta**; live research preview at `lenr-sim-beta` on the program domain | One pillar; link product README for deep onboarding |
-| `LENR_ARA` (expected private product) | Private / path TBD (404 to many tokens) | In Development | **Coming soon** — agentic lab assistant |
+| `lenr_sim_app` | Public | Most developed child — live Swarm share **0.4.4-beta** (`/api/version`); `lenr-sim-beta` / `app.` / `api.` | One pillar; link product README for deep onboarding |
+| `LENR_ARA` (private product) | Private | Private lab-assistant trains (DAQ, vision, claim gates) | **Coming soon** — agentic lab assistant; no private clone URL |
 | LENR-ARA DAQ software | Private | Planned | **Coming soon** — separate trust plane |
 | Public ARA lineage (context) | Public | Historical (`ARA`, `gpt-ARA`, archived `LENR-Project`, UMLENR `LENR_ARA_GPT/` on `archive/legacy-main`) | History only — not the private product |
 
@@ -37,7 +37,7 @@ flowchart LR
 ## Safe to describe on the public hub
 
 - Program pillars and **In Development** / **Coming soon** status chips
-- Sim as public research preview **v0.4.0-beta** (link child repo; do not paste full sim README)
+- Sim as public research preview **v0.4.4-beta** live (link child repo; do not paste full sim README)
 - Contract ids the hub **registers** (e.g. `lenr-run-export-v1`; planned `lenr-ara-daq-sample-v1`)
 - Trust planes: CI ≠ deploy ≠ runtime ≠ DAQ
 - Later goals: Purple TUI, ARA↔Sim, DAQ data — **not** cutover gates

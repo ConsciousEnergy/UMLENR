@@ -7,9 +7,9 @@ Move DNS carefully so the marketing site and public beta do not break together.
 | Host | Provider | Notes |
 |------|----------|-------|
 | `conscious.energy` / `www` | WordPress.com NS | Marketing site stays |
-| `lenr-sim-beta` | A → Compose share `185.211.4.66` | Public beta |
-| Future `app` / `app-staging` | Cloudflare Pages CNAME | When Pages project exists |
-| Future `api` / `api-staging` | A, **proxied=false** | Required for WebSockets |
+| `lenr-sim-beta` | A → Swarm share `185.211.4.66` | Public Swarm SPA + API (**0.4.4-beta**) |
+| `app` | Cloudflare Pages CNAME | Split-origin SPA |
+| `api` | A → share, **proxied=false** | Traefik API; required for WebSockets |
 
 ## Phase 2 — app hosts on Cloudflare
 
@@ -24,11 +24,11 @@ Move DNS carefully so the marketing site and public beta do not break together.
 - Apex NS cutover to Cloudflare only after Pages + redirects proven on a staging
   hostname.
 
-## Phase 4 — public Swarm cutover (LENR-Sim v0.3.9)
+## Phase 4 — public Swarm cutover (done)
 
-- Under `CONFIRM_SWARM_0_3_9=I_CUTOVER_0_3_9` only.
-- `api.` → Traefik on Swarm; `app.` → Pages SPA.
-- Keep Compose rollback path for one release window.
+- Completed under `CONFIRM_SWARM_0_3_9=I_CUTOVER_0_3_9` (LENR-Sim v0.3.9; live train now **0.4.4-beta**).
+- `api.` → Traefik on Swarm; `app.` → Pages SPA; `lenr-sim-beta` serves same-origin Swarm.
+- Keep Compose rollback images/tags for at least one release window. Do not re-arm cutover from hub docs.
 
 ## Anti-patterns
 

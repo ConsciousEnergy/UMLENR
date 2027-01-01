@@ -4,7 +4,7 @@ Human operator steps to soft-archive legacy UMLENR and stage a docs-first progra
 Cloud agents with read-only forge access prepare this pack only — they must not claim the UMLENR PR is open without a forge PR URL.
 
 
-> **UMLENR status:** Phase 0 soft-archive is complete (`archive/legacy-main`, `archive/pre-hub-2026-12-01`). This thin-hub PR is the Phase 1 docs-first follow-up; do not retag or re-archive.
+> **UMLENR status:** Phase 0 soft-archive and Phase 1 docs-first hub are complete (`archive/legacy-main`, `archive/pre-hub-2026-12-01`, PR #11). Keep this runbook as history; do not retag, re-archive, or re-thin `main`.
 
 ## Phase 0 — Freeze legacy
 

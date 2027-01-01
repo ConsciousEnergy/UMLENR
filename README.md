@@ -48,7 +48,7 @@ Private or unfinished product trees are **not** merged here until each passes a 
 
 | Pillar | Role in the program | Status |
 |--------|---------------------|--------|
-| **LENR Simulation Application** | Comparative CMNS/LENR modeling workbench (claim-tiered engines, exports, theory companion) | Public research preview **v0.4.0-beta** — one product under this program, not the whole program |
+| **LENR Simulation Application** | Comparative CMNS/LENR modeling workbench (claim-tiered engines, exports, theory companion) | Public Swarm research preview **v0.4.4-beta** — one product under this program, not the whole program |
 | **LENR-ARA** | Agentic lab / research assistant lineage (next-gen product) | **Coming soon** (private until ready) |
 | **LENR-ARA DAQ** | Laboratory data acquisition software and sanitized sample contracts | **Coming soon** — separate trust plane (CI ≠ deploy ≠ runtime ≠ DAQ) |
 | **Operator tooling** | Day-2 ops for program hosts (SSH / containers / Swarm) | Near-term optional D-Force (`d4s`); **later** [Purple](https://github.com/erickochen/purple) TUI — **not** a cutover gate |
@@ -57,7 +57,7 @@ Private or unfinished product trees are **not** merged here until each passes a 
                     UMLENR (this hub)
                    /       |        \
           LENR Sim App   LENR-ARA    DAQ software
-         (public beta)  (Coming soon) (Coming soon)
+       (Swarm 0.4.4-beta) (Coming soon) (Coming soon)
                    \       |        /
               later: Purple operator TUI
 ```
@@ -68,27 +68,36 @@ Private or unfinished product trees are **not** merged here until each passes a 
 
 The simulation application is the most mature **child** today. It is **not** synonymous with UMLENR.
 
-- **Version (confirmed markers):** `0.4.0-beta`
+- **Live share (`GET /api/version`):** `0.4.4-beta` at [lenr-sim-beta.conscious.energy](https://lenr-sim-beta.conscious.energy) (same-origin SPA + API)
+- **Also live:** split-origin SPA [app.conscious.energy](https://app.conscious.energy) → API [api.conscious.energy](https://api.conscious.energy)
+- **Git markers:** tip-`main` and tip-`dev` are both `0.4.4-beta` after the latest promote
 - **Public repo:** [ConsciousEnergy/lenr_sim_app](https://github.com/ConsciousEnergy/lenr_sim_app) <!-- pragma: allowlist secret -->
-- **Live research preview:** [lenr-sim-beta.conscious.energy](https://lenr-sim-beta.conscious.energy)
 - **Deep product README / demos / local quick start:** see that repository’s root README — do not duplicate a full sim onboarding wall here
 - **License:** GNU GPL-3.0
+- **Current truth:** child [`AGENTS.md`](https://github.com/ConsciousEnergy/lenr_sim_app/blob/dev/AGENTS.md) (version trains, Swarm share, honesty invariants)
 
-Hub docs **link** sim contracts (e.g. `lenr-run-export-v1`) and honesty ledgers; they do not replace them.
+Hub docs **link** sim contracts (e.g. `lenr-run-export-v1`, `umlenr-benchmark-pack-v1`) and honesty ledgers; they do not replace them.
 
 ---
 
 ## LENR-ARA and DAQ (Coming soon)
 
-**LENR-ARA** continues the program’s agentic research thread (historical public lineage includes earlier AutoGPT / Crew-style experiments under archived UMLENR trees). The next-generation product stays private until release-ready — listed here as **Coming soon**, without private clone URLs.
+**LENR-ARA** continues the program’s agentic research thread (historical public lineage includes earlier AutoGPT / Crew-style experiments under archived UMLENR trees). The next-generation product stays **private** until a public-disclosure gate passes — listed here as **Coming soon**, without private clone URLs.
 
-**DAQ software** will capture lab instrumentation data on a **separate trust plane**. Public surfaces will only ever see sanitized schemas (planned hub id: `lenr-ara-daq-sample-v1`). DAQ credentials must never land on CI runners or the public sim database.
+Public-safe future plans (not a release claim):
+
+1. Private lab-assistant trains continue (experiment protocols, claim refusal, instrument DAQ, vision diagnostics). Diagnostic outputs stay non-claim until claim-grade metrology lands.
+2. Wire private ARA to the public simulation application (hypothesis physics in; lab truth stays on the ARA/DAQ plane).
+3. Temperature calorimetry and claim-grade power waveforms before any public excess-heat path.
+4. After sim-train stabilization: Research Mode / shared `lenr-run-export-v1` contracts. Private ARA may call public Sim APIs; DAQ credentials never flow onto Sim hosts.
+
+**DAQ software** captures lab instrumentation data on a **separate trust plane**. Public surfaces will only ever see sanitized schemas (planned hub id: `lenr-ara-daq-sample-v1`). DAQ credentials must never land on CI runners or the public sim database. See [`docs/program/LATER_GOALS.md`](docs/program/LATER_GOALS.md).
 
 ---
 
 ## Later goals (locked — not cutover gates)
 
-These directions are intentional. They do **not** block sim Swarm/share cutover or this hub’s docs baseline.
+These directions are intentional. They do **not** block the live sim Swarm share or this hub’s docs baseline.
 
 1. **Purple TUI** — [erickochen/purple](https://github.com/erickochen/purple) as the later program-wide operator workstation (SSH fleet, containers over SSH, MCP). Optional; not required for cutover.
 2. **Connect LENR-ARA ↔ Simulation Application** — product integration (e.g. Research Mode / shared export contracts) after the sim train is stable.
@@ -113,7 +122,7 @@ This `main` hub keeps conference materials as **PDF** ([`Unified_LENR_Theory.doc
 
 Program tracking: GitHub **[Project 6](https://github.com/users/ConsciousEnergy/projects/6)** under ConsciousEnergy. <!-- pragma: allowlist secret -->
 
-Suggested themes: hub staging · sim release train · LENR-ARA · DAQ trust plane · Purple evaluation · public-disclosure checklist.
+Suggested themes: hub docs upkeep · sim release train · LENR-ARA · DAQ trust plane · Purple evaluation · public-disclosure checklist.
 
 ---
 
@@ -146,7 +155,7 @@ Simulation software citations belong with [ConsciousEnergy/lenr_sim_app](https:/
 
 ## Contribute / License
 
-- **Program / hub:** docs and schema PRs against this repository once the docs-first hub lands.
+- **Program / hub:** docs and schema PRs against this repository (`docs/program/`).
 - **Simulation application:** contributions on that product’s `dev` branch — see its `CONTRIBUTING.md`.
 - **LENR-ARA / DAQ:** private until public; do not expect contribution paths here yet.
 - **Feedback:** program maintainer contact on [conscious.energy](https://conscious.energy)
